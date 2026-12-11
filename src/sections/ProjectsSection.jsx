@@ -1,3 +1,4 @@
+import Modal from "../components/Modal";
 import { projects } from "../data/portofolioData";
 
 export default function ProjectsSection() {
@@ -35,28 +36,40 @@ export default function ProjectsSection() {
             </div>
 
             {/* Left */}
-            <div className="timeline-start md:text-end mb-2 md:mb-10 flex flex-col md:items-end gap-3">
+            <div className="timeline-start md:text-end mb-2 md:mb-10 md:me-5 flex flex-col md:items-end gap-3">
               <time className="font-mono text-sm font-semibold text-primary">
                 {project.date}
               </time>
-
-              <img
-                src={
-                  project.image ||
-                  "https://picsum.photos/seed/project-default/800/450"
-                }
-                alt={project.name ?? project.title}
-                className="hidden md:block opacity-0 md:group-hover:opacity-100 transition-opacity duration-700 ease-out pointer-events-none w-72 h-40 object-cover rounded-xl border border-base-300 shadow-md"
-              />
+              <figure>
+                <img
+                  src={
+                    project.image ||
+                    "https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
+                  }
+                  alt="Shoes"
+                  className="hidden md:block opacity-0 md:group-hover:opacity-100 transition-opacity duration-700 ease-out pointer-events-none w-125 h-60 object-contain rounded-xl border border-base-300 shadow-md"
+                />
+              </figure>
             </div>
 
             {/* Right */}
-            <div className="timeline-end mb-10 w-full">
+            <div className="timeline-end mb-10 w-full md:ms-5 ">
               <div className="card bg-base-200 border border-base-300">
+                <figure>
+                  <img
+                    src={
+                      project.image ||
+                      "https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
+                    }
+                    alt={project.name}
+                    className="md:hidden w-125 h-60 object-contain"
+                  />
+                </figure>
                 <div className="card-body p-5">
-                  <h3 className="card-title text-lg">
-                    {project.name ?? project.title}
-                  </h3>
+                  <h3 className="card-title text-lg">{project.name}</h3>
+                  <h6 className="card-title text-sm text-primary">
+                    Role : {project.role}
+                  </h6>
                   <p className="text-sm text-base-content/80">
                     {project.description}
                   </p>
@@ -69,9 +82,8 @@ export default function ProjectsSection() {
                       </span>
                     ))}
                   </div>
-
                   {/* Link */}
-                  <div className="card-actions justify-end mt-4">
+                  <div className="card-actions justify-around mt-4">
                     {project.repoUrl && (
                       <a
                         href={project.repoUrl}
@@ -92,6 +104,7 @@ export default function ProjectsSection() {
                         Live Demo
                       </a>
                     )}
+                    <Modal project={project} />
                   </div>
                 </div>
               </div>
