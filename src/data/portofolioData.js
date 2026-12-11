@@ -1,7 +1,26 @@
-import studeo from "../assets/studeo-login.webp";
-import kaunto from "../assets/kaunto-login.webp";
-import myecommerse from "../assets/my-eccomerse.webp";
+import studeo from "../assets/images/studeo_video.webp";
+import kaunto from "../assets/images/kaunto_transaksi.webp";
+import myecommerse from "../assets/images/myecommerse_dashboard.webp";
 import telegaring from "../assets/telegaring.webp";
+import kaunto1 from "../assets/images/kaunto_login.webp";
+import kaunto2 from "../assets/images/kaunto_transaksi.webp";
+import kaunto3 from "../assets/images/kaunto_dashboard.webp";
+import kaunto4 from "../assets/images/kaunto_histori_transaksi.webp";
+import kaunto5 from "../assets/images/kaunto_struk.webp";
+import kaunto6 from "../assets/images/kaunto_tambah_barang.webp";
+import kaunto7 from "../assets/images/kaunto_produk.webp";
+import studeo1 from "../assets/images/studeo_login.webp";
+import studeo2 from "../assets/images/studeo_video.webp";
+import studeo3 from "../assets/images/stueo_dashboard.webp";
+import studeo4 from "../assets/images/studeo_roomchat.webp";
+import studeo5 from "../assets/images/studeo_skejul.webp";
+import studeo6 from "../assets/images/studeo_todo.webp";
+import studeo7 from "../assets/images/studeo_create_subject.webp";
+import studeo8 from "../assets/images/studeo_create_room.webp";
+import myeccomerse1 from "../assets/images/myecommerse_login.webp";
+import myeccomerse2 from "../assets/images/myecommerse_dashboard.webp";
+import myeccomerse3 from "../assets/images/myecommerse_produk.webp";
+import myeccomerse4 from "../assets/images/myecommerse_wishlist.webp";
 
 export const techStacks = [
   { name: "React | NextJS", category: "Frontend" },
@@ -22,6 +41,16 @@ export const projects = [
     name: "Studeo",
     role: "Lead and Full-stack Developer",
     image: studeo,
+    previews: [
+      studeo1,
+      studeo2,
+      studeo3,
+      studeo4,
+      studeo5,
+      studeo6,
+      studeo7,
+      studeo8,
+    ],
     description:
       "An application designed to facilitate learning and lectures through online discussions and meetings powered by AI insights. Developed as the final certification project at Hacktiv8.",
     tags: [
@@ -68,6 +97,7 @@ export const projects = [
     description:
       "An e-commerce web application built with NextJS and TypeScript, featuring SEO optimization and infinite scroll implementation.",
     image: myecommerse,
+    previews: [myeccomerse1, myeccomerse2, myeccomerse3, myeccomerse4],
     tags: [
       "NextJS",
       "TypeScript",
@@ -103,6 +133,7 @@ export const projects = [
     description:
       "An Android-based mobile social media application developed using React Native and Expo.",
     image: telegaring,
+    previews: [telegaring],
     tags: [
       "React Native",
       "Javascript",
@@ -143,6 +174,7 @@ export const projects = [
     description:
       "A web-based Point of Sale (POS) cashier application designed to streamline transaction calculations and inventory management.",
     image: kaunto,
+    previews: [kaunto1, kaunto2, kaunto3, kaunto4, kaunto5, kaunto6, kaunto7],
     tags: ["NextJS", "JavaScript", "TailwindCSS", "Jspdf", "Xlsx"],
     frontendTech: "NextJS, JavaScript, TailwindCSS, , jsPDF, XLSX",
     backendTech: "NextJS, PostgreSQL, Supabase",
