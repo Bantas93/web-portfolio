@@ -19,17 +19,6 @@ export default function ProjectModal({ project }) {
 
       <dialog ref={modalRef} className="modal modal-middle">
         <div className="modal-box max-w-5xl max-h-[95vh] overflow-y-auto">
-          {/* Image: Utuh tanpa terpotong untuk landscape maupun portrait */}
-          {project?.image && (
-            <figure className="mb-4 flex justify-center items-center overflow-hidden rounded-lg bg-base-200 p-2 sm:p-4">
-              <img
-                src={project.image}
-                alt={project?.name || "Project preview"}
-                className="w-auto max-w-full max-h-[60vh] object-contain rounded"
-              />
-            </figure>
-          )}
-
           {/* Header */}
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -52,13 +41,33 @@ export default function ProjectModal({ project }) {
             {project?.description}
           </p>
 
+          {/* Carousel */}
+          <div className="mb-4 md:mb-10">
+            <p className="text-xs font-extrabold uppercase tracking-wider opacity-60 mb-2">
+              previews :
+            </p>
+            <div className="carousel h-60 w-full">
+              {project.previews.map((preview) => {
+                return (
+                  <div className="carousel-item p-1 w-auto">
+                    <img
+                      src={preview}
+                      alt="Pizza"
+                      className="object-contain mx-auto"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Key Features */}
           {project?.keyFeatures?.length > 0 && (
             <div className="mb-6">
-              <p className="text-xs font-extrabold text-primary uppercase tracking-wider opacity-60 mb-2">
-                KEY FEATURES :
+              <p className="text-xs font-extrabold uppercase tracking-wider opacity-60 mb-2">
+                key features :
               </p>
-              <ul className="list-disc list-inside space-y-1 text-xs md:text-sm sm:text-base marker:text-primary marker:animate-bounce">
+              <ul className="list-disc list-inside space-y-1 text-xs md:text-sm sm:text-base marker:text-primary">
                 {project.keyFeatures.map((item, idx) => (
                   <li key={`${item}-${idx}`}>{item}</li>
                 ))}
@@ -69,8 +78,8 @@ export default function ProjectModal({ project }) {
           {/* Responsibilities */}
           {project?.responsibilities?.length > 0 && (
             <div className="mb-6">
-              <p className="text-xs font-extrabold text-primary uppercase tracking-wider opacity-60 mb-2">
-                RESPONSIBILITIES :
+              <p className="text-xs font-extrabold uppercase tracking-wider opacity-60 mb-2">
+                responsibilities :
               </p>
               <ul className="list-disc list-inside space-y-1 text-xs md:text-sm sm:text-base marker:text-primary">
                 {project.responsibilities.map((item, idx) => (
